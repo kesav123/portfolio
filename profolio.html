@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kesavraj Pandiaraj | Full Stack Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio of Kesavraj Pandiaraj, Full Stack Engineer specializing in SaaS, AI, and modern web applications." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-elevated: #0b1020;
+      --accent: #ffb86c;
+      --accent-soft: rgba(255, 184, 108, 0.12);
+      --accent-strong: #ff9f1c;
+      --text-main: #f7f7ff;
+      --text-muted: #a1accb;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --chip-bg: rgba(255, 255, 255, 0.03);
+      --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --radius-xl: 28px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --transition-fast: 0.18s ease-out;
+      --transition-med: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #1b1f3b 0, #050816 45%, #02010a 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(5,8,22,0.94), rgba(5,8,22,0.82), transparent);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.06), rgba(5,8,22,0.9));
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+      margin-bottom: 20px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #ffe6b8, #ffaf3b, #c47100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #221200;
+      font-size: 14px;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.35), 0 8px 20px rgba(0,0,0,0.7);
+    }
+
+    .nav-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-title span:first-child {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-title span:last-child {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.16em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      border-color: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-availability {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(0,255,153,0.3);
+      color: #9af7c2;
+      background: radial-gradient(circle at top left, rgba(0,255,153,0.16), rgba(0,0,0,0.2));
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34f5a3;
+      box-shadow: 0 0 0 4px rgba(52,245,163,0.3);
+    }
+
+    .btn-small {
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: linear-gradient(120deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .btn-small:hover {
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.2), rgba(255,255,255,0.02));
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      border-color: rgba(255,255,255,0.32);
+    }
+
+    main {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr);
+      gap: 22px;
+    }
+
+    /* Hero */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.7fr);
+      gap: 26px;
+      margin-bottom: 30px;
+    }
+
+    .hero-card {
+      border-radius: var(--radius-xl);
+      padding: 26px 26px 24px;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.06), rgba(5,8,22,0.95));
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -120px;
+      opacity: 0.45;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255,184,108,0.22), transparent 50%),
+        radial-gradient(circle at 90% 10%, rgba(124,92,255,0.3), transparent 55%);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .eyebrow-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.42);
+      border: 1px solid rgba(255,255,255,0.24);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+    }
+
+    .hero-heading {
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: clamp(32px, 4vw, 40px);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-heading span.highlight {
+      background: linear-gradient(120deg, #ffe6b8, #ffb86c, #ff9f1c);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle strong {
+      color: #dde2ff;
+      font-weight: 600;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.45);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-image: linear-gradient(120deg, #ffb86c, #ff9f1c, #ff7a18);
+      color: #2b1300;
+      box-shadow: 0 16px 35px rgba(0,0,0,0.7);
+      transition: transform var(--transition-med), box-shadow var(--transition-med), filter var(--transition-med);
+    }
+
+    .btn-primary span.icon {
+      font-size: 18px;
+      transform: translateY(1px);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) translateZ(0);
+      filter: brightness(1.03);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.85);
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13px;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(5,8,22,0.6);
+      color: var(--text-main);
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.35);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.55);
+    }
+
+    .note-availability {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .note-availability span {
+      color: #f9d79b;
+      font-weight: 500;
+    }
+
+    /* Hero side card */
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .profile-card {
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 16px;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.12), rgba(6,9,25,0.98));
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 24px;
+      background: radial-gradient(circle at 30% 20%, #ffe6b8, #ffb86c, #ff7a18);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #331400;
+      font-weight: 700;
+      font-size: 26px;
+    }
+
+    .avatar::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.55);
+      opacity: 0.45;
+    }
+
+    .profile-main h1 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .profile-main p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .profile-meta span {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .contact-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .contact-mini a {
+      color: #fbe0b2;
+    }
+
+    .contact-mini a:hover {
+      text-decoration: underline;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-card {
+      border-radius: var(--radius-lg);
+      padding: 10px 12px;
+      background: rgba(4,7,20,0.96);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: #fbe0b2;
+    }
+
+    /* Sections */
+
+    section {
+      margin-bottom: 26px;
+    }
+
+    .section-card {
+      border-radius: var(--radius-xl);
+      padding: 20px 20px 18px;
+      background: rgba(3,6,20,0.96);
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Experience */
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 2.1fr);
+      gap: 16px;
+      padding: 12px 12px 11px;
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,0.01);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .timeline-left {
+      border-right: 1px dashed rgba(255,255,255,0.12);
+      padding-right: 12px;
+    }
+
+    .timeline-role {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .timeline-company {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .timeline-meta {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .timeline-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .timeline-body {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .timeline-body ul {
+      list-style: none;
+      padding-left: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .timeline-body li::before {
+      content: "• ";
+      color: var(--accent);
+    }
+
+    /* Projects */
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .project-card {
+      border-radius: var(--radius-lg);
+      padding: 12px 12px 10px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+      cursor: default;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px) translateZ(0);
+      box-shadow: 0 18px 32px rgba(0,0,0,0.65);
+      border-color: rgba(255,255,255,0.16);
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.08), rgba(5,8,22,0.98));
+    }
+
+    .project-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #f9e3c0;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Skills */
+
+    .skills-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .skill-group-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+      color: #e9efff;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-chip {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid rgba(255,255,255,0.09);
+      font-size: 11px;
+    }
+
+    /* Education & Contact */
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .edu-item {
+      padding: 10px 12px;
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .edu-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: #f9e3c0;
+    }
+
+    .contact-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, var(--accent-soft), rgba(5,8,22,0.98));
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .contact-row a {
+      color: #ffe0af;
+    }
+
+    .contact-row a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-side {
+        order: -1;
+      }
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .skills-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .nav-links {
+        display: none; /* Simplified nav on mobile; can extend with JS toggle later */
+      }
+      .hero-card {
+        padding: 20px 18px 18px;
+      }
+      .timeline-item {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .timeline-left {
+        border-right: none;
+        border-bottom: 1px dashed rgba(255,255,255,0.12);
+        padding-right: 0;
+        padding-bottom: 8px;
+      }
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .skills-columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .page {
+        padding-inline: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="nav">
+        <div class="nav-left">
+          <div class="logo-circle">K</div>
+          <div class="nav-title">
+            <span>Kesavraj Pandiaraj</span>
+            <span>Full Stack Engineer</span>
+          </div>
+        </div>
+        <div class="nav-links">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-cta">
+          <div class="badge-availability">
+            <span class="badge-dot"></span>
+            <span>Open to roles & clients</span>
+          </div>
+          <a href="#contact" class="btn-small">Let’s talk →</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-card">
+          <div class="hero-content">
+            <div class="eyebrow">
+              <span class="eyebrow-pill">SaaS • AI • Full Stack</span>
+              <span>Architecting modern products end-to-end</span>
+            </div>
+            <h1 class="hero-heading">
+              Full Stack & AI Engineer
+              <span class="highlight">crafting SaaS at startup speed.</span>
+            </h1>
+            <p class="hero-subtitle">
+              I build <strong>scalable, user-centric SaaS platforms</strong> that blend modern web engineering
+              with AI. From early-stage MVPs to production systems, I handle <strong>architecture, development,
+              and delivery</strong> across the stack.
+            </p>
+            <div class="hero-tags">
+              <div class="tag">Next.js & React</div>
+              <div class="tag">Node.js & Postgres</div>
+              <div class="tag">AI & LLM Integrations</div>
+              <div class="tag">SaaS Architecture</div>
+            </div>
+            <div class="hero-actions">
+              <a href="mailto:kesavrajpandiaraj@gmail.com?subject=Freelance/Role%20Opportunity" class="btn-primary">
+                <span class="icon">✉️</span>
+                <span>Hire me for your next build</span>
+              </a>
+              <a href="#experience" class="btn-ghost">
+                <span>View experience</span> <span>↓</span>
+              </a>
+              <p class="note-availability">
+                Currently based in <span>Liverpool, UK</span> — open to remote & relocation.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-side">
+          <div class="profile-card">
+            <div class="avatar">K</div>
+            <div class="profile-main">
+              <h1>Kesavraj Pandiaraj</h1>
+              <p>Full Stack Engineer & product builder specialising in SaaS, AI and data-heavy applications.</p>
+              <div class="profile-meta">
+                <span>Liverpool, UK</span>
+                <span>Freelance + Full-time</span>
+              </div>
+              <div class="contact-mini">
+                <a href="mailto:kesavrajpandiaraj@gmail.com">kesavrajpandiaraj@gmail.com</a>
+                <span>+44 7402 657780</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-card">
+              <div class="stat-label">Experience</div>
+              <div class="stat-value">5+ yrs</div>
+              <div>Full stack & front-end across startups and remote teams.</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">SaaS builds</div>
+              <div class="stat-value">10+</div>
+              <div>MVPs & platforms shipped for global clients.</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Focus</div>
+              <div class="stat-value">AI • 0→1</div>
+              <div>LLM-powered workflows & data-heavy products.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section id="experience" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Experience</h2>
+          <p class="section-kicker">Freelancing & product roles with impact-focused delivery.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-left">
+              <h3 class="timeline-role">Freelance Software Engineer – AI/ML PoC</h3>
+              <p class="timeline-company">Digitecture Pvt Ltd · HMRC PoC · London, UK</p>
+              <div class="timeline-meta">
+                <span class="timeline-chip">Jan 2025 – Present</span>
+                <span class="timeline-chip">AI & NLP</span>
+                <span class="timeline-chip">Python · Azure</span>
+              </div>
+            </div>
+            <div class="timeline-body">
+              <ul>
+                <li>Developing an AI-Enabled MedData Miner PoC automating pharmaceutical safety analysis for MHRA datasets.</li>
+                <li>Built Python-based NLP pipelines to extract, compare and analyse SPC PDFs vs Yellow Card adverse reaction data.</li>
+                <li>Leveraging LLMs, OCR and Azure AI for structured extraction, anomaly detection and regulatory-grade outputs.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-left">
+              <h3 class="timeline-role">Full Stack Engineer</h3>
+              <p class="timeline-company">Makto Technology · Remote, India</p>
+              <div class="timeline-meta">
+                <span class="timeline-chip">Jul 2020 – Present</span>
+                <span class="timeline-chip">MERN · REST APIs</span>
+              </div>
+            </div>
+            <div class="timeline-body">
+              <ul>
+                <li>Builds B2B SaaS applications using MERN stack and RESTful APIs.</li>
+                <li>Focus on clean architecture, reusable front-end components and secure backend services.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-left">
+              <h3 class="timeline-role">Managing Director & Multi-Hat Developer</h3>
+              <p class="timeline-company">Besides Moon Pvt Ltd</p>
+              <div class="timeline-meta">
+                <span class="timeline-chip">Dec 2019 – Present</span>
+                <span class="timeline-chip">Founder · 0→1</span>
+              </div>
+            </div>
+            <div class="timeline-body">
+              <ul>
+                <li>Founded and led a product studio delivering SaaS & AI solutions for logistics, healthcare and education.</li>
+                <li>Designed and deployed 10+ full-stack SaaS apps with Next.js, TypeScript, React, Node.js and Postgres.</li>
+                <li>Integrated OpenAI and OCR for intelligent automation and mentored junior engineers on scalable standards.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-left">
+              <h3 class="timeline-role">Front-End Developer</h3>
+              <p class="timeline-company">S10 Health Care · Remote, India</p>
+              <div class="timeline-meta">
+                <span class="timeline-chip">Dec 2021 – Jun 2022</span>
+                <span class="timeline-chip">Telemedicine SaaS</span>
+              </div>
+            </div>
+            <div class="timeline-body">
+              <ul>
+                <li>Built a patient-doctor SaaS platform with real-time video consultations and rich dashboards.</li>
+                <li>Improved rendering performance and modularised React components for rapid iteration.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-left">
+              <h3 class="timeline-role">Front-End Developer</h3>
+              <p class="timeline-company">Ranouz Technology · Remote, India</p>
+              <div class="timeline-meta">
+                <span class="timeline-chip">Apr 2021 – Sep 2021</span>
+                <span class="timeline-chip">Sports Analytics</span>
+              </div>
+            </div>
+            <div class="timeline-body">
+              <ul>
+                <li>Developed a live cricket analytics platform using React.js and REST APIs.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Selected Projects</h2>
+          <p class="section-kicker">Proof of work across AI, SaaS and data-heavy products.</p>
+        </div>
+        <div class="grid">
+          <article class="project-card">
+            <h3 class="project-title">AI-Enabled MedData Miner (HMRC PoC)</h3>
+            <p>NLP-driven AI pipeline comparing MHRA SPC data against Yellow Card adverse reaction reports.</p>
+            <div class="project-meta">
+              <span class="pill">Python · NLP · Azure</span>
+              <span class="pill">LLMs · OCR</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3 class="project-title">Leap Brain</h3>
+            <p>Next.js + React SaaS social platform connecting students and mentors for structured career guidance.</p>
+            <div class="project-meta">
+              <span class="pill">Next.js · React</span>
+              <span class="pill">SaaS</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3 class="project-title">S10 AI</h3>
+            <p>AI-powered telemedicine SaaS enabling secure online consultations and intelligent triage.</p>
+            <div class="project-meta">
+              <span class="pill">React</span>
+              <span class="pill">Healthcare</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3 class="project-title">Zula Mind</h3>
+            <p>EdTech platform for interactive learning built with React & Rails, focusing on engaging UI and content flows.</p>
+            <div class="project-meta">
+              <span class="pill">React</span>
+              <span class="pill">Rails</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3 class="project-title">IoT Agricultural Monitoring</h3>
+            <p>Arduino-based irrigation and crop-health monitoring system for smarter farming decisions.</p>
+            <div class="project-meta">
+              <span class="pill">IoT</span>
+              <span class="pill">Embedded</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <h3 class="project-title">AI SaaS & Automation (Misc)</h3>
+            <p>Multiple SaaS builds for logistics, healthcare and education integrating OpenAI APIs and OCR workflows.</p>
+            <div class="project-meta">
+              <span class="pill">Next.js · Node.js</span>
+              <span class="pill">OpenAI · OCR</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Skills</h2>
+          <p class="section-kicker">Full stack, AI and product delivery.</p>
+        </div>
+        <div class="skills-columns">
+          <div>
+            <div class="skill-group-title">Frontend</div>
+            <div class="skill-chips">
+              <span class="skill-chip">React.js</span>
+              <span class="skill-chip">Next.js</span>
+              <span class="skill-chip">TypeScript</span>
+              <span class="skill-chip">Redux</span>
+              <span class="skill-chip">SCSS</span>
+            </div>
+          </div>
+          <div>
+            <div class="skill-group-title">Backend & Cloud</div>
+            <div class="skill-chips">
+              <span class="skill-chip">Node.js</span>
+              <span class="skill-chip">Express.js</span>
+              <span class="skill-chip">Postgres</span>
+              <span class="skill-chip">MongoDB</span>
+              <span class="skill-chip">AWS</span>
+              <span class="skill-chip">Azure</span>
+              <span class="skill-chip">Vercel</span>
+            </div>
+          </div>
+          <div>
+            <div class="skill-group-title">AI, Data & Delivery</div>
+            <div class="skill-chips">
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">OpenAI API</span>
+              <span class="skill-chip">NLP</span>
+              <span class="skill-chip">OCR</span>
+              <span class="skill-chip">LangChain</span>
+              <span class="skill-chip">Pandas</span>
+              <span class="skill-chip">Azure AI</span>
+              <span class="skill-chip">Agile</span>
+              <span class="skill-chip">CI/CD</span>
+              <span class="skill-chip">TDD</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION & CONTACT -->
+      <section id="education" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Education & Contact</h2>
+          <p class="section-kicker">Academic foundation powering industry work.</p>
+        </div>
+        <div class="split">
+          <div>
+            <div class="edu-item">
+              <div class="edu-title">MSc Advanced Computer Science</div>
+              <div>University of Liverpool</div>
+              <div>Sep 2023 – Jan 2025 · Merit</div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-title">B.E. Computer Science</div>
+              <div>Kumaraguru College of Technology</div>
+              <div>Aug 2016 – Dec 2020 · Merit</div>
+            </div>
+          </div>
+          <div id="contact">
+            <div class="contact-card">
+              <div class="edu-title">Let’s build something</div>
+              <p>I’m available for <strong>freelance projects</strong> and <strong>full-time roles</strong> where I can own end-to-end delivery of SaaS or AI-driven products.</p>
+              <div class="contact-row">
+                <div>
+                  Email: <a href="mailto:kesavrajpandiaraj@gmail.com">kesavrajpandiaraj@gmail.com</a>
+                </div>
+                <div>
+                  Phone (UK): <span>+44 7402 657780</span>
+                </div>
+                <div>
+                  Location: <span>Liverpool, UK (open to relocation)</span>
+                </div>
+                <!-- TODO: Replace # with your real profiles -->
+                <div>
+                  LinkedIn: <a href="https://www.linkedin.com/in/kesavraj-p-bb4a5697/" target="_blank" rel="noreferrer">Network with Me</a>
+                </div>
+                <div>
+                  GitHub: <a href="https://github.com/kesav123/" target="_blank" rel="noreferrer">Builds & Repos</a>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Kesavraj Pandiaraj · Open to collaborations, roles and ambitious ideas.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
